@@ -1,0 +1,70 @@
+# Problem — NoUniqueBeanDefinitionException
+
+## Problem
+
+Spring finds multiple beans implementing the same interface, but a service requests only one implementation through constructor injection.
+
+Example:
+- `PaymentProcessor` (interface)
+- `CreditCardPayment` (implementation)
+- `PaypalPayment` (implementation)
+- `PaymentService` (requires `PaymentProcessor`)
+
+Spring doesn't know which bean to inject and throws `NoUniqueBeanDefinitionException`.
+
+## Solutions
+
+**1. @Primary**
+
+Marks one implementation as the default choice.
+
+```java
+@Component
+@Primary
+public class CreditCardPayment implements PaymentProcessor {}
+```
+
+**2. @Qualifier**
+
+Explicitly tells Spring which bean to inject.
+
+```java
+public PaymentService(
+    @Qualifier("paypalPayment") PaymentProcessor processor
+) {}
+```
+
+## Important concepts
+
+- **Spring Bean:** An object managed by the Spring IoC container.
+- **Dependency Injection:** Dependencies are provided by Spring instead of being created manually.
+- **Constructor Injection:** Dependencies are provided through the constructor.
+- **IoC:** Inversion of Control — Spring manages object creation and dependencies.
+- **Collection Injection:** Spring can inject all matching implementations into a `List<PaymentProcessor>`.
+
+## Key differences
+
+| @Primary | @Qualifier |
+|---|---|
+| Defines the default bean | Selects a specific bean |
+| Applies as a preference | Applies to a particular injection point |
+
+## When to use each?
+
+**Use @Primary when:**
+- One implementation should be the default across the application.
+- Most services should use the same implementation.
+- You want to avoid repeating @Qualifier everywhere.
+
+**Use @Qualifier when:**
+- A specific service needs a particular implementation.
+- Different services need different implementations.
+- You want explicit control over dependency selection.
+
+**Example:** CreditCardPayment is the default, but RefundService specifically requires PaypalPayment. Use @Primary for CreditCardPayment and @Qualifier for PaypalPayment in RefundService.
+
+
+
+Why inject an interface instead of a concrete class?
+
+To reduce coupling and make implementations interchangeable without modifying the consuming service.

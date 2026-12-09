@@ -1,0 +1,61 @@
+# Problem 002 — Spring Bean Lifecycle
+
+## Problem
+How can we execute initialization and cleanup logic at the correct stages of a Spring bean's lifecycle?
+
+Understand when Spring creates, initializes and destroys beans, and how to execute logic during application startup.
+
+## Bean Lifecycle
+
+1. **Instantiation** — Spring creates the bean using its constructor.
+2. **Dependency Injection** — Spring injects required dependencies.
+3. **Initialization** — `@PostConstruct` executes.
+4. **Ready** — Bean is available for use.
+5. **Destruction** — `@PreDestroy` executes when the container shuts down the bean.
+
+## Important annotations and interfaces
+
+- **@PostConstruct:** Executes after dependency injection. Useful for initialization logic.
+- **@PreDestroy:** Executes before a bean is destroyed. Useful for cleanup.
+- **CommandLineRunner:** Spring Boot interface that executes `run()` after the application context is initialized.
+- **ApplicationRunner:** Similar to CommandLineRunner, but provides structured command-line arguments.
+- **InitializingBean:** Spring interface with `afterPropertiesSet()`, called during bean initialization.
+- **DisposableBean:** Spring interface with `destroy()`, called during bean destruction.
+
+## When to use them?
+
+| Mechanism | Use case |
+|---|---|
+| @PostConstruct | Validate configuration or initialize resources |
+| @PreDestroy | Release resources or perform cleanup |
+| CommandLineRunner | Execute startup tasks, such as loading initial data |
+| ApplicationRunner | Startup tasks requiring structured command-line arguments |
+
+## Important concepts
+
+- **IoC (Inversion of Control):** Spring manages object creation and dependencies instead of the application doing it manually.
+- **Dependency Injection:** Spring provides required dependencies to a bean.
+- **Singleton Scope:** Spring's default scope. One bean instance per bean definition per application context.
+- **Bean Lifecycle:** The sequence of creation, dependency injection, initialization, usage and destruction.
+
+## Interview takeaways
+
+**Does Spring automatically execute every method in a bean?**
+
+No. It automatically invokes specific lifecycle callbacks and framework extension points. Ordinary methods must be called explicitly.
+
+**What is the difference between a constructor and @PostConstruct?**
+
+The constructor creates the object. `@PostConstruct` executes after dependency injection, when dependencies are available.
+
+**Does @PreDestroy execute when a method finishes?**
+
+No. It executes when Spring destroys the bean. For singleton beans, this normally happens during graceful application context shutdown.
+
+**Who calls CommandLineRunner.run()?**
+
+Spring Boot calls it after the application context has been initialized.
+
+## Key takeaway
+
+Spring controls the lifecycle of its beans. Through lifecycle annotations and framework interfaces, we can execute initialization, startup and cleanup logic at the appropriate stages.
