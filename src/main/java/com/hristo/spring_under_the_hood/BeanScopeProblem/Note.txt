@@ -1,0 +1,44 @@
+Singleton vs Prototype
+
+Q: If two different (@Service)s inject the same bean, DO THEY RECEIVE the SAME object or separate objects?
+
+BeanComponent
+ServiceA
+ServiceB
+
+BeanComponent is injected in both A,B. What happens - same obj or 2 diff?
+
+What I know by default we have it on Singleton and we can put it Prototype which would make new object on each injection while Singleton will make a single object and injects it to both
+
+
+@Bean vs @Component
+
+Bean = YOU create obj -> "return new ...()" -> @Configuration class & @Bean method
+Component = Spring creates+manages it
+
+
+Use @Component for classes you develop yourself:
+- BeanComponent
+- PaymentService
+- UserService
+- EmailService
+
+Use @Bean when you need more control over object creation:
+- Configuring a third-party library class.
+- Creating an object with custom constructor arguments.
+- Configuring infrastructure such as database clients.
+
+---
+injecting same bean to two services A,B
+
+Singleton -> same object (default)
+7065503a
+7065503a
+Execute com.hristo.spring_under_the_hood.BeanScopeProblem.BeanComponent@7065503a
+Execute com.hristo.spring_under_the_hood.BeanScopeProblem.BeanComponent@7065503a
+
+Prototype -> @Scope(ScopeBeanFactory.SCOPE_PROTOTYPE) -> creates two instances
+319236c9
+2196b162
+Execute com.hristo.spring_under_the_hood.BeanScopeProblem.BeanComponent@319236c9
+Execute com.hristo.spring_under_the_hood.BeanScopeProblem.BeanComponent@2196b162

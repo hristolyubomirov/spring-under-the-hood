@@ -1,0 +1,16 @@
+Circular Dependency
+
+When we have two services depending on each other
+
+UserService -> OrderService
+OrderService -> UserService
+
+
+Spring: The dependencies of some of the beans in the application context form a cycle:
+
+*Poor dependency design*
+
+How to fix?
+
+Creating a third service that contains the shared functionality
+UserRepository will provide information to both services independently
