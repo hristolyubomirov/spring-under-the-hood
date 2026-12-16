@@ -1,7 +1,7 @@
 package com.hristo.spring_under_the_hood;
 
-import com.hristo.spring_under_the_hood.BeanScopeProblem.ServiceA;
-import com.hristo.spring_under_the_hood.BeanScopeProblem.ServiceB;
+import com.hristo.spring_under_the_hood.Beans.BeanScopeProblem.ServiceA;
+import com.hristo.spring_under_the_hood.Beans.BeanScopeProblem.ServiceB;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
