@@ -1,12 +1,11 @@
 package com.hristo.spring_under_the_hood.CustomAnnotations.MethodAnnotation;
 
 
-import java.math.BigDecimal;
 
 public class ClassExample {
 
-    private String name;
-    private String password;
+    private final String name;
+    private final String password;
 
     public ClassExample(String name, String password){
         this.name = name;
