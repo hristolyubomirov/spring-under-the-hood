@@ -8,7 +8,7 @@
 
 
 
-package com.hristo.spring_under_the_hood.Beans.NoSuchBeanProblem.BeanConfigExample;
+package com.hristo.spring_under_the_hood.Beans.BeanConfigExample;
 
 public class NotificationServiceV2 {
     private final AnotherDependency anotherDependency;

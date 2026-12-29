@@ -24,7 +24,7 @@ this.orderService = orderService;
     public void run(String... args){
 
         User user = new User("MyName", new BigDecimal("10.00"));
-        Order order = new Order("Order1", new BigDecimal("10.00"));
+        Order order = new Order("Order1", new BigDecimal("11.00"));
 
         try {
             orderService.placeOrder(user, order);

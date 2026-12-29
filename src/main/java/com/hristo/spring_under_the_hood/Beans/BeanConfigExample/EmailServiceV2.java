@@ -1,4 +1,4 @@
-package com.hristo.spring_under_the_hood.Beans.NoSuchBeanProblem.BeanConfigExample;
+package com.hristo.spring_under_the_hood.Beans.BeanConfigExample;
 
 import org.springframework.stereotype.Service;
 

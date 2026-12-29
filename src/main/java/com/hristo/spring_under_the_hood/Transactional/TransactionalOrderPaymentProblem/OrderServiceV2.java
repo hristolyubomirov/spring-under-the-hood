@@ -22,7 +22,16 @@ public OrderServiceV2(PaymentServiceV2 paymentService,OrderRepo orderRepo){
         System.out.println("ORDER SAVED");
     }
 
-
+    /*
+    @Transactional(readonly=true)
+    @Transactional(propagation = Propagation.REQUIRED)
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    @Transactional(propagation = Propagation.NESTED)
+    @Transactional(propagation = Propagation.SUPPORT)
+    NOT_SUPPORTED
+    MANDATORY
+    NEVER
+     */
     @Transactional
     public void placeOrder(User user, Order order) {
         saveOrder(order);

@@ -1,6 +1,8 @@
 package com.hristo.spring_under_the_hood.CustomAnnotations.MethodAnnotation;
 
 
+import java.util.HashMap;
+import java.util.Map;
 
 public class ClassExample {
 
@@ -15,6 +17,7 @@ public class ClassExample {
     @RunNow
     public String getName(){
         return this.name;
+
     }
 
     public String getPassword(){
